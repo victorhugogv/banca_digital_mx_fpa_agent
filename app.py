@@ -118,7 +118,10 @@ def analyze(
 
 
 def build_app() -> gr.Blocks:
-    with gr.Blocks(title="Banca Digital MX — FP&A Agent") as demo:
+    with gr.Blocks(title="Banca Digital MX — FP&A Agent",
+            theme=gr.themes.Soft(),
+            css=".status-bar {font-size: 0.9rem; color: #555; margin-top: 0.5rem;}",
+    ) as demo:
         gr.Markdown(
             """
             # Banca Digital MX — Agente de FP&A
@@ -203,7 +206,4 @@ def build_app() -> gr.Blocks:
 demo = build_app()
 
 if __name__ == "__main__":
-    demo.launch(
-        theme=gr.themes.Soft(),
-        css=".status-bar {font-size: 0.9rem; color: #555; margin-top: 0.5rem;}",
-    )
+    demo.launch()
